@@ -102,7 +102,7 @@ elevation_map<-ggplot() +
                        name="meters") +
   tidyterra::geom_spatvector(data=protected_areas,
                              fill=NA,linewidth=1, col="black") +
-  tidyterra::geom_spatvector(data=studyarea,
+  tidyterra::geom_spatvector(data=studyarea1_utm,
                              fill=NA,linewidth=1,col="red") +
   tidyterra::geom_spatvector(data=lakes,
                              fill="lightblue",linewidth=0.5) +
