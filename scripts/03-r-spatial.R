@@ -7,7 +7,7 @@
 # clear the working environment
 rm(list = ls())
 # run the setup script for user-defined functions and Google Sheets authentication
-source("./scripts/01-setup.R")
+source("C:/_github/APCE-2026/APCE2026-spatial-han-olff/scripts/01-setup.R")
 # authenticate Google Sheets access
 gsheets_auth(email='h.olff@rug.nl')  # change in your own email address
 # set the working directory where your GIS data are located
@@ -34,6 +34,11 @@ protected_areas<-terra::vect("./2022_protected_areas/protected_areas.gpkg",
 sf::st_layers("./2022_rivers/rivers_hydrosheds.gpkg")
 rivers<-terra::vect("./2022_rivers/rivers_hydrosheds.gpkg",
                     layer="rivers_hydrosheds")
+map1<-ggplot() +
+  tidyterra::geom_spatvector(data=protected_areas,
+   fill=NA,linewidth=1, col="black") 
+map1
+
 map1 +
   tidyterra::geom_spatvector(data=rivers,
                            col="blue",linewidth=0.5) 
@@ -50,33 +55,32 @@ map1 +
 # read your study area !! check if this matches indeed the name of your area
 studyarea1<-terra::vect("./_MyData/aoi1/aoi1_extent/aoi1_extent.shp")
 studyarea2<-terra::vect("./_MyData/aoi2/aoi2_extent/aoi2_extent.shp")
-studyarea1_utm <- terra::project(studyarea1, terra::crs(woodybiom_aoi1))
-studyarea2_utm <- terra::project(studyarea2, terra::crs(woodybiom_aoi1))
+studyarea1_utm <- terra::project(studyarea1, terra::crs("EPSG:32736"))
+studyarea2_utm <- terra::project(studyarea2, terra::crs("EPSG:32736"))
 saExt1 <- terra::ext(studyarea1_utm)
 saExt2 <- terra::ext(studyarea2_utm)
 xlimits1 <- c(terra::xmin(saExt1), terra::xmax(saExt1))
 ylimits1 <- c(terra::ymin(saExt1), terra::ymax(saExt1))
 xlimits2 <- c(terra::xmin(saExt2), terra::xmax(saExt2))
 ylimits2 <- c(terra::ymin(saExt2), terra::ymax(saExt2))
-
+class(studyarea1_utm)
 # load the raster data for the whole ecosystem
 woodybiom_aoi1<-terra::rast("./2016_WoodyVegetation/TBA_gam_utm36S.tif")
 elevation_aoi1<-terra::rast("./_MyData/aoi1/elevation/elevation_aoi1.tif")
-ext(woodybiom)
 
 # inspect the data 
 class(protected_areas)
-class(woodybiom)
+class(woodybiom_aoi1)
 # plot the woody biomass map for aoi1
 woody_map<-ggplot() +
-  tidyterra::geom_spatraster(data=woodybiom) +
+  tidyterra::geom_spatraster(data=woodybiom_aoi1) +
   scale_fill_gradientn(colours=rev(terrain.colors(6)),
                        limits=c(0.77,6.55),
                        oob=squish,
                        name="TBA m2/ha") +
   tidyterra::geom_spatvector(data=protected_areas,
                              fill=NA,linewidth=1, col="black") +
-  tidyterra::geom_spatvector(data=studyarea,
+  tidyterra::geom_spatvector(data=studyarea1_utm,
                              fill=NA,linewidth=1,col="red") +
   tidyterra::geom_spatvector(data=lakes,
                              fill="lightblue",linewidth=0.5) +

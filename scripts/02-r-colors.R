@@ -7,7 +7,7 @@
 # clear the working environment
 rm(list = ls())
 # run the setup script for user-defined functions and Google Sheets authentication
-source("./scripts/01-setup.R")
+source("C:/_github/APCE-2026/APCE2026-spatial-han-olff/scripts/01-setup.R")
 # authenticate Google Sheets access
 gsheets_auth()  # change in your own email address
 # set the working directory where your GIS data are located
