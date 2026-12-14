@@ -12,7 +12,7 @@
 #--------------------------01 Set up the environment ----
 rm(list = ls()) # clear environment
 # run the setup script for user-defined functions and Google Sheets authentication
-source("D:/GitHub/2026-APCE/APCE2026-r-spatial-full/scripts/01-setup.R")
+source("C:/_github/APCE-2026/APCE2026-spatial-han-olff/scripts/01-setup.R")
 # authenticate Google Sheets access
 gsheets_auth(email='h.olff@rug.nl')  # change in your own email address
 
@@ -64,16 +64,23 @@ psych::pairs.panels(Anderson2007std |> select(RES_LHU, FIRE_FRQ,PRECIP,NMS,
 # analyse the model (response ~ predictors) with first with a multiple regression approach 
 # so not assuming any causal relations between predictors
 # multiple regression approach 
-
+multreg_std<-lm(LF_N ~ RES_LHU + FIRE_FRQ  + NMS + BIOMASS , data=Anderson2007std)
+summary(multreg_std)
 
 # define the structural equation model to be fitted
-
+leaf_n_model <- '
+  # regressions
+  LF_N ~ RES_LHU + FIRE_FRQ + NMS + BIOMASS
+  NMS ~ RES_LHU + FIRE_FRQ
+  BIOMASS ~ RES_LHU + FIRE_FRQ'
+leaf_n_model
 # fit the model to the data
+leaf_n.fit <- lavaan::sem(leaf_n_model, data = Anderson2007std)
 
 # show the model results
 # goodness of fit (should be >0.9): CFI and TLI
 # badness of fit: ( should be <0.1): RMSEA, SRMR
-
+summary(leaf_n.fit, fit.measures = TRUE, standardized = TRUE, rsquare = TRUE)
 
 
 # plot the sem model leaf_n.fit:

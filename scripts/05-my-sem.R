@@ -4,7 +4,7 @@
 #--------------------------01 Set up the environment ----
 rm(list = ls()) # clear environment
 # run the setup script for user-defined functions and Google Sheets authentication
-source("D:/GitHub/2026-APCE/APCE2026-r-spatial-full/scripts/01-setup.R")
+source("C:/_github/APCE-2026/APCE2026-spatial-han-olff/scripts/01-setup.R")
 # authenticate Google Sheets access
 gsheets_auth(email='h.olff@rug.nl')  # change in your own email address
 # restore the libraries of the project 
